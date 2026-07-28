@@ -1,0 +1,11 @@
+#!/bin/bash
+
+MAC="68:B4:50:01:34:5A"
+
+bluetoothctl << EOF
+power on
+agent on
+default-agent
+connect $MAC
+quit
+EOF

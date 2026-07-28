@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# Define quais diretórios ignorar na busca
+EXCLUDE_DIRS='-name .git -o -name node_modules -o -name build -o -name __pycache__'
+
+echo "Buscando arquivos de código no diretório atual e subpastas..."
+
+# Busca todos os arquivos (recursivo), ignorando as pastas definidas acima
+files=()
+while IFS= read -r -d '' file; do
+    files+=("$file")
+done < <(find . \( $EXCLUDE_DIRS \) -prune -o -type f -print0)
+
+if [ ${#files[@]} -eq 0 ]; then
+  echo "Nenhum arquivo encontrado."
+  exit 1
+fi
+
+EDITOR_CMD="${EDITOR:-code}"
+
+PS3="Digite o número do código/arquivo para abrir: "
+
+echo "=========================================="
+echo " ARQUIVOS ENCONTRADOS NO PROJETO "
+echo "=========================================="
+
+select file in "${files[@]}" "Cancelar"; do
+  case "$file" in
+    "Cancelar")
+      echo "Saindo..."
+      break
+      ;;
+    "")
+      echo "Opção inválida! Tente novamente."
+      ;;
+    *)
+      echo "Abrindo '$file'..."
+      $EDITOR_CMD "$file"
+      break
+      ;;
+  esac
+done

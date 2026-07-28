@@ -1,0 +1,2 @@
+#!/bin/bash
+sudo bluetoothctl disconnect 68:B4:50:01:34:5A

@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Carrega o ambiente (certifique-se de que o arquivo 'up' existe)
+. up
+
+# CORREÇÃO 1: Sem espaços no "=" e aspas para guardar o texto todo
+FOX_BRIDGE="ros2 launch foxglove_bridge foxglove_bridge_launch.xml"
+
+# CORREÇÃO 2 e 3: Usou-se -f (busca a linha de comando toda) e apenas $FOX_BRIDGE
+if pgrep -f "$FOX_BRIDGE" > /dev/null; then
+   echo "O processo já está rodando."
+else
+   # Executa o terminator caso não esteja rodando
+   terminator --working-directory=/home/marcos/ -e "bash -i -c '. up && $FOX_BRIDGE; exec bash'"
+fi
+
+# Abre o aplicativo visualizador (mantido do seu original)
+foxglove-studio

@@ -1,0 +1,12 @@
+
+#!/bin/bash
+# 1) escanear os dispositivos diponiveis
+scan on
+
+# 2)Apos dispositivo aparecer executar os comandos um por um
+
+pair 68:B4:50:01:34:5A
+
+trust 68:B4:50:01:34:5A
+
+connect 68:B4:50:01:34:5A

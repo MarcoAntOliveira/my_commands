@@ -1,0 +1,2 @@
+#!/bin/bash
+ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
