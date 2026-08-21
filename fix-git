@@ -7,7 +7,7 @@ echo "--- Iniciando limpeza de vínculos Git internos ---"
 
 # 1. Remove as pastas do cache do repositório principal
 # Adicione ou remova pastas da lista abaixo conforme necessário
-pastas=("src/px4_msgs" "src/px4_ros_com")
+pastas=("/home/marco/projects/enxame_drone_lasc2026/src/ekf" "/home/marco/projects/enxame_drone_lasc2026/src/robot_localization")
 
 for pasta in "${pastas[@]}"; do
     if [ -d "$pasta" ]; then
